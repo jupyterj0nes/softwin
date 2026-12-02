@@ -1,5 +1,7 @@
 # softwin
 
+[![crates.io](https://img.shields.io/crates/v/softwin.svg)](https://crates.io/crates/softwin) [![docs.rs](https://img.shields.io/docsrs/softwin)](https://docs.rs/softwin)
+
 A window drawn without a GPU, for [egui](https://github.com/emilk/egui) applications.
 
 Over a remote desktop, or on a server or a VM with no GPU driver, Windows draws OpenGL and Direct3D with the CPU pretending to be a GPU. An egui window that is smooth on a laptop then takes 150 ms or more a frame. softwin draws the same window with the CPU outright: winit for the window, a rasteriser made for egui's meshes that keeps what it drew and redraws only the tiles that changed, and softbuffer to hand the pixels to the system. Measured over RDP on a 2-vCPU server: about 22 ms a frame at 1460 x 900.
@@ -8,7 +10,7 @@ Over a remote desktop, or on a server or a VM with no GPU driver, Windows draws 
 
 ```toml
 [dependencies]
-softwin = { git = "https://github.com/jupyterj0nes/softwin", tag = "v0.1.0" }
+softwin = "0.1"
 egui = "0.37"
 ```
 
