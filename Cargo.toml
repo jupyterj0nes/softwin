@@ -1,0 +1,24 @@
+[package]
+name = "softwin"
+version = "0.1.0"
+edition = "2021"
+description = "A window drawn without a GPU for egui applications: winit, a CPU rasteriser made for egui's meshes that redraws only what changed, and softbuffer. For remote desktop sessions, servers and VMs, where OpenGL and Direct3D are the CPU emulating a GPU."
+authors = ["Tono Diaz (@jupyterj0nes)"]
+repository = "https://github.com/jupyterj0nes/softwin"
+license = "AGPL-3.0-only AND (MIT OR Apache-2.0)"
+keywords = ["egui", "software-rendering", "rdp", "gui", "winit"]
+categories = ["gui", "rendering"]
+readme = "README.md"
+
+[dependencies]
+egui = "0.37"
+egui-winit = { version = "0.37", default-features = false }
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"] }
+log = "0.4"
+strength_reduce = "0.2.4"
+
+[features]
+default = ["x11", "wayland"]
+x11 = ["egui-winit/x11", "winit/x11"]
+wayland = ["egui-winit/wayland", "winit/wayland"]
