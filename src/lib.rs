@@ -37,6 +37,7 @@
 //! second time whole and reports any pixel that differs.
 
 #![forbid(unsafe_op_in_unsafe_fn)]
+#![allow(clippy::needless_range_loop)]
 
 #[allow(clippy::all, clippy::non_minimal_cfg)]
 pub mod soft;
